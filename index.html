@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GridForge is a visual CSS Grid builder: drag areas on a grid and get clean responsive CSS and HTML markup, with a 20-step undo history.">
+  <title>GridForge — CSS Grid Visual Builder</title>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-name">gridforge</span>
+      <span class="brand-tag">CSS Grid Visual Builder</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="history-controls" role="group" aria-label="Undo and redo">
+        <button type="button" id="undo-btn" class="btn" title="Undo (Cmd/Ctrl+Z)">Undo</button>
+        <button type="button" id="redo-btn" class="btn" title="Redo (Cmd/Ctrl+Shift+Z)">Redo</button>
+        <span id="history-count" class="history-count" aria-label="History depth">0 / 20</span>
+      </div>
+      <div class="segmented" role="group" aria-label="Preview viewport" id="viewport-toggle">
+        <button type="button" data-viewport="desktop" aria-pressed="true">Desktop</button>
+        <button type="button" data-viewport="tablet" aria-pressed="false">Tablet</button>
+        <button type="button" data-viewport="mobile" aria-pressed="false">Mobile</button>
+      </div>
+      <button type="button" id="download-btn" class="btn btn-primary">Download layout.html</button>
+    </div>
+  </header>
+
+  <main class="app">
+    <aside class="panel controls" aria-label="Grid controls">
+      <h2>Grid</h2>
+      <div class="control-row">
+        <span id="cols-label">Columns</span>
+        <div class="stepper" role="group" aria-labelledby="cols-label">
+          <button type="button" id="cols-minus" aria-label="Remove a column">−</button>
+          <output id="cols-value" aria-live="polite">4</output>
+          <button type="button" id="cols-plus" aria-label="Add a column">+</button>
+        </div>
+      </div>
+      <div class="control-row">
+        <span id="rows-label">Rows</span>
+        <div class="stepper" role="group" aria-labelledby="rows-label">
+          <button type="button" id="rows-minus" aria-label="Remove a row">−</button>
+          <output id="rows-value" aria-live="polite">3</output>
+          <button type="button" id="rows-plus" aria-label="Add a row">+</button>
+        </div>
+      </div>
+      <div class="control-row control-row-stacked">
+        <label for="gap-input">Gap <output id="gap-value">16px</output></label>
+        <input type="range" id="gap-input" min="0" max="32" step="2" value="16">
+      </div>
+
+      <h2>Presets</h2>
+      <div class="preset-list">
+        <button type="button" class="btn btn-block" data-preset="classic">Classic page</button>
+        <button type="button" class="btn btn-block" data-preset="sidebar">Sidebar</button>
+        <button type="button" class="btn btn-block" data-preset="cards">Cards</button>
+      </div>
+      <button type="button" id="clear-btn" class="btn btn-block btn-danger">Clear areas</button>
+
+      <h2>How to paint</h2>
+      <ul class="hints">
+        <li>Drag across cells to create an area.</li>
+        <li>Click an area to select it, then rename, retag or recolor it.</li>
+        <li>Dragging over other areas overwrites them.</li>
+        <li><kbd>Cmd/Ctrl+Z</kbd> undo, <kbd>Cmd/Ctrl+Shift+Z</kbd> redo, <kbd>Delete</kbd> removes the selected area.</li>
+      </ul>
+    </aside>
+
+    <section class="stage" aria-label="Builder canvas and preview">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Canvas</h2>
+          <span id="canvas-size" class="muted">4 × 3</span>
+        </div>
+        <div id="canvas" class="canvas" role="group" aria-label="Grid canvas. Drag across cells to create an area."></div>
+        <div id="inspector" class="inspector" aria-live="polite"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Preview</h2>
+          <span id="preview-note" class="muted">Desktop width</span>
+        </div>
+        <div class="preview-scroll">
+          <div id="preview" class="preview"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel output-panel" aria-label="Generated code">
+      <div class="panel-head">
+        <div class="segmented" role="tablist" aria-label="Output format" id="output-tabs">
+          <button type="button" role="tab" data-tab="css" aria-selected="true">CSS</button>
+          <button type="button" role="tab" data-tab="html" aria-selected="false">HTML</button>
+        </div>
+        <button type="button" id="copy-btn" class="btn">Copy</button>
+      </div>
+      <pre id="output" class="output" tabindex="0"></pre>
+      <p id="copy-status" class="copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Every edit is a snapshot: up to 20 steps of undo/redo.</span>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
