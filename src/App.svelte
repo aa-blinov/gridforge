@@ -326,11 +326,11 @@
         <span class="text-sm font-semibold sm:text-base">gridforge</span>
         <span class="hidden text-xs text-ink-faint md:inline">| CSS Grid Visual Builder</span>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <div class="flex items-center">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <div class="flex items-center gap-1.5">
           <Button variant="secondary" size="sm" class="px-2" on:click={undo} disabled={undoCount === 0} title="Undo (Cmd/Ctrl+Z)">Undo</Button>
           <Button variant="secondary" size="sm" class="px-2" on:click={redo} disabled={redoCount === 0} title="Redo (Cmd/Ctrl+Shift+Z)">Redo</Button>
-          <Badge tone="neutral">{undoCount} / 20</Badge>
+          <Badge tone="neutral" class="ml-1">{undoCount} / 20</Badge>
         </div>
         <SegmentedControl options={viewportOptions} bind:value={viewport} label="Preview viewport" size="sm" />
         <Button variant="primary" size="sm" on:click={downloadDocument} title="Download a self-contained layout.html with the stylesheet embedded">
