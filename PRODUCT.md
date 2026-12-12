@@ -47,7 +47,7 @@ The name GridForge, lowercase in the top bar (`gridforge`) with the descriptor "
 
 ## Evidence on Hand
 
-Real and verifiable in this repository: the running builder (`src/main.js`, `src/style.css`, `index.html`), the pure model/history/generator modules and their unit tests (`tests/gridforge.test.mjs`, 14 checks), the production build into `dist/`, the screenshot in `docs/screenshots/main.png`, and the deployed site at <https://aa-blinov.github.io/gridforge/>.
+Real and verifiable in this repository: the running builder (`src/App.svelte` on `@monos/ui`, `src/app.css`, `index.html`), the pure model/history/generator modules and their unit tests (`tests/gridforge.test.mjs`, 14 checks), the production build into `dist/`, the screenshot in `docs/screenshots/main.png`, and the deployed site at <https://aa-blinov.github.io/gridforge/>.
 
 Not on hand, and not to be invented: user counts, testimonials, benchmarks, or any analytics. There is no telemetry in the product.
 
@@ -56,7 +56,7 @@ Not on hand, and not to be invented: user counts, testimonials, benchmarks, or a
 1. **The pasted output is the product.** A preview that looks right but generates untidy CSS is a failure; every design decision is measured against the stylesheet.
 2. **Undo is part of painting, not a repair tool.** If an edit cannot be undone in one shortcut, the interaction is wrong.
 3. **One drag, one snapshot.** Gestures commit once, at the end, so history depth matches the number of decisions the user made.
-4. **No dependency without a paragraph of justification.** Vite exists to build and serve; the app itself needs nothing.
+4. **Built on the house kit.** The interface uses `@monos/ui` components and tokens, so GridForge looks like the rest of the collection in light and dark alike; the pure lib modules underneath stay framework-free either way.
 5. **Reading order is the responsive order.** The stacked mobile layout follows first appearance, so the page reads the way it was drawn.
 
 ## Accessibility & Inclusion

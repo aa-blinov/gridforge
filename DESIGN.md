@@ -1,23 +1,23 @@
 ---
 name: GridForge
-description: Visual system for the GridForge CSS Grid builder — a light, bordered workbench in slate ink with saturated area colours on the canvas.
+description: Visual system for the GridForge CSS Grid builder, built on the @monos/ui kit with the gruvbox theme in light and dark modes.
 colors:
-  primary: "#2563eb"
-  ink: "#1e293b"
-  neutral-bg: "#f6f7f9"
-  surface: "#ffffff"
-  line: "#d9dee6"
-  muted: "#64748b"
-  danger: "#b91c1c"
+  canvas: "#282828"
+  surface: "#3c3836"
+  ink: "#ebdbb2"
+  ink-soft: "#b1a491"
+  line: "#504945"
+  accent: "#83a598"
+  danger: "#fb4934"
 typography:
   body:
-    fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "15px"
+    fontFamily: "\"Medeo Mono\", ui-monospace, SFMono-Regular, monospace"
+    fontSize: "16px"
     fontWeight: 400
-    lineHeight: 1.5
+    lineHeight: 1.6
   title:
-    fontFamily: "system-ui, -apple-system, Segoe UI, sans-serif"
-    fontSize: "18px"
+    fontFamily: "\"Medeo Mono\", ui-monospace, SFMono-Regular, monospace"
+    fontSize: "32px"
     fontWeight: 700
     lineHeight: 1.2
     letterSpacing: "-0.02em"
@@ -32,108 +32,91 @@ spacing:
 
 ## Overview
 
-**Creative North Star: "The drafting table"**
+**Creative North Star: "The drafting table, in the house kit"**
 
-GridForge is a workbench, not a landing page: three bordered panels (controls, canvas and preview, generated code) around the one object the user came for, the grid. The chrome stays quiet — white surfaces, hairline borders, slate text — so the saturated area colors on the canvas are the loudest thing on screen, which is correct: they are the product. Nothing is decorative; every pixel either paints, previews, or prints code.
+GridForge is a workbench built entirely from the owner's `@monos/ui` kit, in the gruvbox theme, dark by default with a persisted light mode, exactly like its sibling `pixel-font-lab`. The kit owns the look: warm paper surfaces, one radius (8px, `rounded-ui`), semantic tokens (`bg-canvas`, `bg-surface`, `border-line`, `text-ink`), monospace type everywhere, and uppercase micro-labels. GridForge only adds the saturated area fills on the canvas, because the colored rectangles are the product and everything around them should stay quiet.
 
 Key characteristics:
 
-- Light theme only, slate ink on near-white ground.
-- One blue accent reserved for the primary action (download).
-- Area colors come from a fixed 8-color palette in `src/lib/grid.js` and mean nothing beyond "different area".
-- Uppercase micro-labels for panel headings, sentence case everywhere else.
+- Built from kit components: Button, SegmentedControl, SelectField, TextField, Slider, Badge and Toaster.
+- Bordered `bg-surface` panels on the `bg-canvas` ground; wells inside panels drop back to `bg-canvas`, never a bordered box inside a bordered box.
+- Area colors come from a fixed 8-color palette in `src/lib/grid.js`; the drag draft uses neutral stone so work in progress never looks committed.
+- Flat: no shadows. Depth is the canvas/surface contrast plus the ink outline on the selected area.
 
 ## Colors
 
-Grouped by role. The frontmatter carries the values; the names here are how the stylesheet talks about them.
+The kit's gruvbox tokens carry the values (frontmatter shows the dark set; light mode swaps to the warm paper ramp). Grouped here by role, named as the stylesheet names them.
 
-### Primary
+### Semantic tokens
 
-- **Action Blue** (`#2563eb`): the single primary button (Download) and nothing else. Scarcity is what makes it read as primary.
-- **Selection Ink** (`#1e293b`): text, the pressed segment of a segmented control, and the outline that marks the selected area.
-
-### Neutral
-
-- **Drafting Ground** (`#f6f7f9`): the page background and the wells behind the canvas, preview and code output — the places work happens sit on the ground, not on the surface.
-- **Panel Surface** (`#ffffff`): panels and inputs.
-- **Hairline** (`#d9dee6`): every border. One weight, everywhere.
-- **Muted Slate** (`#64748b`): secondary text, hints, disabled states at reduced opacity.
-- **Danger** (`#b91c1c`): destructive actions only (delete area, clear areas).
+- **Canvas** (`#282828` dark): the page ground and the wells behind canvas, preview and code.
+- **Surface** (`#3c3836` dark): panels and wells' frames.
+- **Ink scale** (`#ebdbb2`, `#b1a491` dark): text, soft text, faint hints.
+- **Line** (`#504945` dark): every 1px border.
+- **Accent** (`#83a598` dark): kit states, badge dots, focus. Monos buttons are text-led, so there is no filled primary wash except where the kit itself defines one.
 
 ### Area palette
 
-Eight saturated fills (`#f6c453`, `#7fc8a9`, `#6fb1fc`, `#f28b82`, `#c3a6e8`, `#f4a261`, `#81b29a`, `#90be6d`) assigned cyclically as areas are created and changed from the inspector swatches. The draft rectangle during a drag uses flat `#cbd5e1` so a work-in-progress never masquerades as a committed color.
+Eight saturated fills (`#f6c453`, `#7fc8a9`, `#6fb1fc`, `#f28b82`, `#c3a6e8`, `#f4a261`, `#81b29a`, `#90be6d`) assigned cyclically at creation and changed from inspector swatches. Area labels always render in near-black (`#1e293b`) on top of these fills, in both color modes, because the mode's ink can be pale there.
 
 ### Named rules
 
-**The One Blue Rule.** Only the download button is blue. If a second element wants to be primary, it has to take the role, not share the color.
+**The kit rule.** If a control exists in `@monos/ui`, GridForge uses it instead of hand-rolling a lookalike. Custom markup stays for the canvas cells and swatches, which are product, not chrome.
 
-**The Ground Rule.** Canvas, preview and output sit on the drafting ground inside their panels. A bordered box never sits inside another bordered box.
+**The ground rule.** Canvas, preview and code sit on `bg-canvas` wells inside `bg-surface` panels.
 
 ## Typography
 
-**Display Font:** system-ui (the brand wordmark is just bold system text, tightened tracking)
-**Body Font:** system-ui, -apple-system, "Segoe UI", sans-serif
+**Display Font:** Medeo Mono (the kit's monospace), bold for the wordmark
+**Body Font:** Medeo Mono, ui-monospace fallback stack from the kit preset
 
 Hierarchy, real values:
 
-- **Brand / title:** 18px, 700, letter-spacing -0.02em — the wordmark only.
-- **Panel heading:** 12px, 600, uppercase, 0.08em tracking, muted slate — Grid, Canvas, Preview.
-- **Body:** 15px/1.5 regular — controls, hints, inspector.
-- **Control label:** 13px — buttons, inputs, swatch row.
-- **Cell label:** 12px, 600 — the area name on its first cell.
-- **Code output:** 12px monospace (ua default), 1.55 line-height, horizontally scrollable, never wrapped.
+- **Wordmark:** 16-18px semibold — `gridforge` plus a faint descriptor.
+- **Panel heading:** 12px semibold uppercase, tracked — Grid, Canvas, Preview.
+- **Body and controls:** kit sizes via components (sm 12px, md 14px), tabular numbers for counters and steppers.
+- **Cell label:** 12px semibold near-black on the area fill, first cell of each area only.
+- **Code output:** 12px, relaxed leading, horizontal scroll, never wrapped.
 
 ## Layout
 
-A three-column app grid: 250px controls, flexible stage (canvas panel above preview panel), 390px output. Viewport frames the preview inside its panel: full width on desktop, 720px on tablet, 375px stacked on mobile, with a 160ms width transition so the change reads as resizing rather than replacing. Below 1100px the app grid collapses to one column — controls, stage, output — in that order. Canvas cells keep a 4:3 aspect so rectangles stay readable from 1×1 to 12×12; the canvas itself never scrolls, it shrinks.
+A three-column app grid matching the sibling workbench: 250px controls, flexible stage (canvas panel above preview panel), 390px output, inside a `max-w-7xl` container. The left column is not sticky here (unlike pixel-font-lab) because the canvas is the center column and the page is short enough to keep in view. Preview width follows the viewport toggle: full, 720px, or 375px stacked. Below the large breakpoint everything stacks to one column: controls, stage, output.
 
-Spacing rhythm: 16px panel padding and gaps, 8px inside control groups, 20px page padding. The top bar wraps its action groups rather than squeezing them.
+Canvas cells keep a 4:3 aspect from 1x1 to 12x12 and never scroll the page: the grid rectifies down. State is announced through the inspector's live region and cell aria-labels.
 
 ## Elevation & Depth
 
-Flat. There are no shadows anywhere in the product. Depth is conveyed by the surface/ground contrast (white panels on the grey ground, grey wells inside panels) and by the 3px ink outline inset on the selected area and preview box.
+Flat, per the kit. No shadows anywhere. Separation is border plus surface contrast; selection is an inset ink outline (2px, offset -2px) on cells and preview boxes.
 
 ## Shapes
 
-One radius: 8px on panels, buttons, inputs and segmented controls; 6px on swatches and preview boxes; 4px on canvas cells. Borders are 1px hairlines except the selection outline. Nothing is pill-shaped except nothing at all — the segmented control is square-cornered groups of its 8px radius.
+One radius strategy, the kit's: `rounded-ui` (8px) on panels and controls, small radii (4px cells, 6px boxes and swatches) inside. Borders are 1px `border-line` except the selection outline. No pills, no gradients.
 
 ## Components
 
 ### Buttons
 
-- **Shape:** 8px radius, 1px hairline border, 6px/12px padding, 13px text.
-- **Primary:** Action Blue fill, white text — Download only.
-- **Default / danger:** white fill; danger variant swaps text to Danger red, used for Delete area and Clear areas.
-- **Hover / Focus:** border darkens to ink on hover; disabled buttons drop to 45% opacity (Undo/Redo at the ends of history).
+Kit `Button`, mostly `variant="secondary" size="sm"`: Undo, Redo, steppers, Copy, theme toggle. `variant="primary"` for Download, `variant="danger"` for Clear areas and Delete area. Disabled Undo/Redo sit at the ends of history and read faint by design; the Badge next to them always shows the depth as `n / 20`.
 
-### Segmented controls
+### Controls
 
-Viewport (Desktop/Tablet/Mobile) and output tabs (CSS/HTML) share one pattern: a bordered group, the active segment filled with Selection Ink. State is `aria-pressed` / `aria-selected`, never color alone.
+Kit components throughout: `SegmentedControl` for viewport and CSS/HTML output, `Slider` for gap (live while sliding, committed on release so one adjustment is one undo step), `SelectField` (boxed) for the area tag, `TextField` (boxed) for the area name, committed on change. Toasts confirm copy and download through the kit `Toaster`.
 
-### Canvas cells
+### Canvas cells and swatches
 
-Buttons with dashed hairline borders on the drafting ground, filled with the area color when owned, the area name in 12px semibold on the area's first cell (reading order) only. The selected area's cells carry the inset ink outline. Cursor is crosshair; touch dragging is captured (`touch-action: none`) so a finger cannot scroll mid-paint.
-
-### Inspector
-
-A single wrapping row under the canvas: name input (140px), tag select, 8 color swatches (22px, active ringed), Delete button. With nothing selected it collapses to one muted hint line — the space is reserved so the canvas does not jump when selection changes.
-
-### Inputs / Fields
-
-Native range (gap), native text and select, all 13px with hairline borders on white. The gap slider commits on `change`, not on every `input` tick, so one adjustment is one undo step.
+The two hand-built pieces: cells are real buttons with dashed hairline borders, filled by area color, crosshair cursor, touch capture so a finger cannot scroll mid-paint. Swatches are 22px buttons with an ink ring when active; the selected cell row keeps the row of controls at a stable height so the canvas never jumps on selection change.
 
 ## Do's and Don'ts
 
 ### Do:
 
-- **Do** keep the generated-code pane visually subordinate (ground well, 12px) — it is output, not the tool.
-- **Do** show the area name as text on the canvas and in the preview; color is never the only carrier of identity.
-- **Do** announce history depth as a number (`3 / 20`) next to Undo/Redo.
+- **Do** reach for a kit component first; hand-rolled controls need a reason the kit cannot cover.
+- **Do** keep area identity in text (canvas label, preview label) on top of color.
+- **Do** keep the code pane subordinate: ground well, small type, no border of its own inside the panel.
 
 ### Don't:
 
-- **Don't** use Action Blue anywhere except the download button.
-- **Don't** add shadows, gradients or rounded pills; depth is border + ground contrast.
-- **Don't** animate the canvas cells themselves — the only transition in the product is the preview width, because that one mirrors a real resize.
-- **Don't** let the output pane wrap code; long `grid-template-areas` rows scroll horizontally instead.
+- **Don't** introduce a second visual system beside the kit tokens; custom CSS is layout glue only.
+- **Don't** use the mode's ink color on saturated area fills; labels there are fixed near-black.
+- **Don't** wrap long `grid-template-areas` rows in the output pane; they scroll horizontally.
+- **Don't** add shadows or gradients; the kit is flat by doctrine.

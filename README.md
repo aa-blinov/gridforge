@@ -28,6 +28,7 @@ Then open the local URL Vite prints (usually http://localhost:5173). The product
 - **Preview at three widths.** Desktop, tablet (720px) and mobile (375px, stacked) previews show the layout at the size the media query will produce.
 - **Undo/redo, 20 steps deep.** Every edit — paint, rename, retag, recolor, resize, preset, clear — commits a state snapshot. Cmd/Ctrl+Z undoes, Cmd/Ctrl+Shift+Z (or Ctrl+Y) redoes, and the counter in the top bar shows how much history is held.
 - **Copy or download.** Copy the CSS or the HTML to the clipboard, or download one self-contained `layout.html` with the stylesheet embedded.
+- **Light and dark themes.** The interface is built from the house `@monos/ui` kit (gruvbox theme) and remembers the chosen mode across visits.
 
 ## Screenshots
 
@@ -47,13 +48,14 @@ Then open the local URL Vite prints (usually http://localhost:5173). The product
 
 ## How it works
 
-The state is plain JSON: a `cols × rows` cell array holding area ids, plus an area table with each area's name, tag and color. The pure modules in `src/lib/` own all of it — `grid.js` is the model (paint, resize, sanitize, template rows), `history.js` is the two-stack undo/redo over deep-cloned snapshots, and `generator.js` turns a state into CSS, HTML and the downloadable document. `src/main.js` is only DOM wiring: it renders from the current snapshot, paints drag previews on an uncommitted clone, and commits exactly once when a gesture ends. Because the model and generators never touch the DOM, the tests in `tests/` run under plain Node.
+The state is plain JSON: a `cols × rows` cell array holding area ids, plus an area table with each area's name, tag and color. The pure modules in `src/lib/` own all of it: `grid.js` is the model (paint, resize, sanitize, template rows), `history.js` is the two-stack undo/redo over deep-cloned snapshots, and `generator.js` turns a state into CSS, HTML and the downloadable document. `src/App.svelte` is the interface, built from the house `@monos/ui` components: it renders from the current snapshot, paints drag previews on an uncommitted clone, and commits exactly once when a gesture ends. Because the model and generators never touch the DOM, the tests in `tests/` run under plain Node.
 
 ## Development
 
 ```bash
 npm ci              # bootstrap, from the committed lockfile
 npm test            # unit tests for the model, history and generators
+npm run check       # svelte-check over the Svelte sources
 npm run build       # production build into dist/
 npm run dev         # local development server
 ```

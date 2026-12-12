@@ -4,6 +4,10 @@ All notable changes to GridForge. Versions are ordered newest first.
 
 ## [Unreleased]
 
+### Changed
+
+- Rebuilt the interface on the house kit: Svelte plus `@monos/ui` components (Button, SegmentedControl, SelectField, TextField, Slider, Badge, Toaster) with the gruvbox theme and a persisted light/dark toggle. Behavior, output formats and the 20-step history are unchanged.
+
 ## 0.1.0 (2026-12-12)
 
 ### Added
