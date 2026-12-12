@@ -16,6 +16,6 @@ Undo/redo is the classic two-stack design, with one rule that makes it safe in a
 
 `src/App.svelte` renders everything from the current snapshot (or the transient drag draft) and routes every mutation through one `apply()` function: prune orphan areas (areas owning no cells emit no CSS), commit, repair the selection if the selected area vanished, refresh the history counters. The canvas is real buttons, one per cell, with pointer capture and `elementFromPoint` lookup so touch drags paint correctly. The preview re-renders the same state as labeled boxes, stacked in reading order at mobile width — the same order the generated media query uses, so preview and stylesheet cannot drift apart.
 
-## Why Svelte and the house kit
+## Stack: Svelte plus the house kit
 
 The interface is Svelte components from `@monos/ui` (Button, SegmentedControl, SelectField, TextField, Slider, Badge, Toaster), themed with the kit's Tailwind preset, the same stack as the sibling `pixel-font-lab`. That pairing is what keeps the framework out of the model: Svelte owns rendering and the kit owns the look, while `src/lib/` stays plain dependency-free JavaScript that Node tests directly. Vite is only the dev server and bundler for `dist/`, which GitHub Pages deploys; the relative `base` keeps that bundle working under the `/gridforge/` sub-path.
